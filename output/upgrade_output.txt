@@ -1,0 +1,33 @@
+$ ./redis-tool upgrade --target-version 7.2.6 --strategy rolling
+
+✓ Docker d1c06ef found
+✓ Ansible 2.20.1 found
+Proceeding...
+Starting rolling upgrade to v7.2.6...
+Verifying data integrity...
+PASS — 1000/1000 keys verified
+
+[1/6] Upgrading replica 10.20.0.14...
+... [ansible output] ...
+[1/6] Upgraded replica 10.20.0.14 — cluster: ok
+
+...
+
+[4/6] Upgrading master 10.20.0.11 via failover...
+Triggering failover on replica 10.20.0.15...
+Failover complete.
+Upgrading former master (now replica) 10.20.0.11...
+[4/6] Upgraded master 10.20.0.11 — cluster: ok
+
+...
+
+UPGRADE COMPLETE — all nodes on v7.2.6, data integrity verified
+Cluster State: ok
+MASTERS
+  10.20.0.14:6379  [master]  v7.2.6  slots: 10923-16383  keys: 342  mem: 1.83M
+  10.20.0.16:6379  [master]  v7.2.6  slots: 5461-10922  keys: 324  mem: 1.83M
+  10.20.0.15:6379  [master]  v7.2.6  slots: 0-5460  keys: 334  mem: 1.86M
+REPLICAS
+  10.20.0.11:6379  [replica] v7.2.6  replicating: 10.20.0.15:6379  mem: 1.79M
+  10.20.0.13:6379  [replica] v7.2.6  replicating: 10.20.0.14:6379  mem: 1.63M
+  10.20.0.12:6379  [replica] v7.2.6  replicating: 10.20.0.16:6379  mem: 1.67M
